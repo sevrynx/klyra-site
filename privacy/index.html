@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Privacy · Klyra</title>
+  <meta name="description" content="What Klyra's server stores, what it can't read, what stays on your device, which other services are involved, and how to delete your account. Plain language.">
+  <meta name="theme-color" content="#FBFAFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13101F" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/img/klyra-192.png">
+  <link rel="preload" href="/assets/Nunito.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Klyra home">
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#5B3BD6"/><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17v30" stroke="#FFFFFF"/><path d="M43 17 23 33" stroke="#CFBFFF"/><path d="M28 31l15 16" stroke="#FFD84D"/></g></svg>
+    Klyra
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a class="hide-sm" href="/#apps">Apps</a>
+    <a class="hide-sm" href="/support/">Support</a>
+    <a class="btn ghost" href="/account/#/sign-in">Login</a>
+    <a class="btn primary" href="/account/#/sign-in?mode=create">Create account</a>
+  </nav>
+</header>
+
+<main id="main">
+  <article class="doc">
+    <h1>Privacy</h1>
+    <p class="updated">Last updated: 2026-12-17</p>
+    <p>This page explains what happens to your data in Klyra apps and on this site. It covers Kinn, Klyra Fast, Klyra Contacts, Klyra Orbit, Klyra Chat, the account page at klyra.cc/account and this website.</p>
+
+    <ul class="toc" aria-label="On this page">
+      <li><a href="#short">The short version</a></li>
+      <li><a href="#stores">What our server stores</a></li>
+      <li><a href="#cant">What it can't read</a></li>
+      <li><a href="#apps">App by app</a></li>
+      <li><a href="#push">Notifications</a></li>
+      <li><a href="#on-device">On your device</a></li>
+      <li><a href="#others">Other services</a></li>
+      <li><a href="#delete">Deleting your account</a></li>
+      <li><a href="#control">Your control</a></li>
+    </ul>
+
+    <h2 id="short">The short version</h2>
+    <ul>
+      <li>What you save in an app is encrypted on your device before it is sent to our server. The server stores the scrambled result and can't read it.</li>
+      <li>Your password is never sent to us. It is turned into keys on your device.</li>
+      <li>Kinn, Klyra Fast, Klyra Contacts and Klyra Orbit also work as a guest, without an account. Klyra Chat needs an account.</li>
+      <li>A few features need another service: map images, notifications, the AI coach and health articles in Klyra Fast, and account emails. Each one is listed below with what it can see.</li>
+      <li>There are no ads, no analytics and no trackers on this site or in the apps.</li>
+      <li>We don't sell data. We don't have your readable data to sell.</li>
+    </ul>
+
+    <h2 id="stores">What our server stores</h2>
+    <p>If you create a Klyra account, the server (hosted by Supabase) holds:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">What</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Your email address</th><td>To sign you in and to send account emails.</td></tr>
+          <tr><th scope="row">A login secret made from your password</th><td>Not your password. Your device derives it, and the login service stores only a protected form of it.</td></tr>
+          <tr><th scope="row">Password-stretching settings (a salt and cost numbers)</th><td>So any of your devices can turn your password into the same keys.</td></tr>
+          <tr><th scope="row">Your master key, locked twice</th><td>One copy is locked with a key from your password, one with your recovery key. Without those, it is random-looking bytes.</td></tr>
+          <tr><th scope="row">Your encrypted records</th><td>What each app saves for you, as encrypted blobs of data with a random id, a version number and the date of the last change.</td></tr>
+          <tr><th scope="row">If you use Klyra Chat or Klyra Orbit: your sharing keys, locked with your master key</th><td>So each of your devices can read what people send you. Only the locked form is stored.</td></tr>
+          <tr><th scope="row">If you use Klyra Chat or Klyra Orbit: encrypted messages, locations and files</th><td>To deliver them to the people you share with. See <a href="#orbit">Klyra Orbit</a> and <a href="#chat">Klyra Chat</a>.</td></tr>
+          <tr><th scope="row">Counters</th><td>How many requests your account made in the current hour or day, to limit abuse. In Klyra Fast: how many coach questions you asked today.</td></tr>
+          <tr><th scope="row">Timestamps</th><td>When your account and keys were created or changed, and when you last signed in.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The server also knows which Klyra apps have stored something for you, because each app keeps its records in its own place. It knows roughly how much you store, and when your devices connect.</p>
+
+    <h2 id="cant">What our server can't read</h2>
+    <ul>
+      <li>Your password and your recovery key.</li>
+      <li>The content of your records: your todos, habits, goals and feelings in Kinn, your fasts, water, weight, health-check answers and settings (including your Ramadan city) in Klyra Fast, your contacts in Klyra Contacts, your saved trips and people in Klyra Orbit, your list of chats and people in Klyra Chat.</li>
+      <li>Messages, pictures, voice messages, files and locations sent in Klyra Chat, and locations shared in Klyra Orbit.</li>
+      <li>Your display name. It is saved inside an encrypted record.</li>
+      <li>Guest data. It is not sent to our server.</li>
+    </ul>
+    <p>This also means we can't reset your password or restore your data for you. If you lose both your password and your recovery key, the data is gone.</p>
+    <p>The exception is the AI coach in Klyra Fast: a question you ask it has to be readable to be answered. See <a href="#fast">Klyra Fast</a>.</p>
+
+    <h2 id="apps">App by app</h2>
+
+    <h3 id="kinn">Kinn</h3>
+    <ul>
+      <li><b>On our server:</b> your encrypted records, if you have an account.</li>
+      <li><b>On your device:</b> the same records, encrypted. Two things are readable on the phone by design: home-screen widgets show short summaries (you can reduce them to counts under Me), and Android stores the title and time of upcoming reminders so it can show them (with "Hide details on lock screen" on, it stores only "You have a reminder").</li>
+      <li><b>Other services:</b> none on Android. The web app can load a fallback font from Google (see <a href="#others">Other services</a>).</li>
+    </ul>
+
+    <h3 id="fast">Klyra Fast</h3>
+    <p>Tracking works as a guest or with an account, and your records are encrypted like in the other apps. Two features use our server:</p>
+    <ul>
+      <li><b>AI coach</b> (needs an account). Your question goes to our server (a Supabase function), which asks the AI service OpenRouter for the answer. OpenRouter passes it to one of its free AI models, run by a provider that doesn't train on the questions (for example Google or Meta). With the question our server sends: up to the last six messages of the conversation; your health-check answers as short words, unless you switch that off under Me, AI coach; and, only if you turn sharing on, a short summary of your last 7 days made on your device (how many fasts, average and longest hours, days you reached your goal, whether a fast is running; no dates, notes or weights). When you ask for an AI summary of an article, the article's text is sent instead. Your name, email and account id are never sent to OpenRouter or the model provider. To find sources, the server also searches MedlinePlus with the words of your question. The server counts your questions per day (the free limit is 20) with your account id, the date and the count; it doesn't log your questions. The conversation is kept on your device only, encrypted; in the web app it is gone when you close the tab.</li>
+      <li><b>Learn</b> (also for guests). Articles come from MedlinePlus (US National Library of Medicine) and MyHealthfinder (US Office of Disease Prevention and Health Promotion). Your device asks our server, and our server asks them: they get the topic you picked or the words you searched for, and nothing about you or your device. Results are cached on our server by topic or search words for 24 hours, with no link to who asked, and removed after 7 days at the latest. What you search for is not saved on your device.</li>
+    </ul>
+    <p>Ramadan Sehri and Iftar times are calculated on your device. You pick your city from a list built into the app; the app doesn't ask for or read your device location, and the city is saved in your encrypted settings with its coordinates rounded to about 1 km. Reminders are scheduled on your phone; no server sends them.</p>
+
+    <h3 id="contacts">Klyra Contacts</h3>
+    <ul>
+      <li><b>On our server:</b> your contacts as encrypted records, if you have an account.</li>
+      <li><b>On your device:</b> the app works with your phone's address book, which Android keeps readable. In its own private storage the app also keeps readable copies: a snapshot of the address book, up to five backups made before a merge (for at most 30 days), and contact cards you share (for an hour). They are deleted when you sign out, delete your account or erase guest data. Your call log stays on the phone and is not synced.</li>
+      <li><b>Other services:</b> none.</li>
+    </ul>
+
+    <h3 id="orbit">Klyra Orbit</h3>
+    <p>Orbit shares live location between people who invite each other. The map and your trips also work as a guest; sharing needs an account.</p>
+    <ul>
+      <li><b>On our server:</b> your encrypted records, and for sharing: random ids, hashes of access codes, encrypted location updates of a few fixed sizes, and the times they were written. Updates expire on their own. There is no list of who knows whom on the server, and no names or locations in readable form. The server does learn that your account uses the sharing service and when it makes calls.</li>
+      <li><b>On your device:</b> your records, encrypted. While you are signed in, the app's settings also hold, readable, which contacts you share with, and the map images you looked at are kept in a cache. Both are removed when you sign out or delete your account.</li>
+      <li><b>Other services:</b> the map is drawn from images loaded from OpenStreetMap's servers whenever the map is on screen, also for guests (see <a href="#others">Other services</a>). Notifications use a push app on your phone (see <a href="#push">Notifications</a>).</li>
+    </ul>
+
+    <h3 id="chat">Klyra Chat</h3>
+    <p>Chat needs an account. Messages are encrypted on your device so that only the people in the conversation can read them.</p>
+    <ul>
+      <li><b>On our server:</b> your encrypted records (your chats and people), and for each conversation: a random id, encrypted messages padded to a few fixed sizes, and the time each was written. Pictures, voice messages and files are stored as encrypted files of rounded sizes, each locked with its own key; for these the storage service also records which account uploaded the file. The server doesn't store who is in a conversation, and can't read text, names, file names or locations. Messages are removed from the server after the disappearing-message time you set, and after 365 days at the latest. The server does learn that your account uses the service, when it sends, and how much.</li>
+      <li><b>On your device:</b> messages and downloaded files, encrypted. On Android a file is readable for a short time while you play a voice message, record one, or hand a file to another app; these copies are removed afterwards and when you sign out. In the web app, messages are stored encrypted in the browser until you sign out; downloaded files stay in memory only.</li>
+      <li><b>Maps:</b> a location you receive is shown as coordinates. Its map is loaded from OpenStreetMap only after you tap "Show map". When you open the screen to send your own location, the map around you is loaded straight away. OpenStreetMap never gets the message or the exact coordinates (see <a href="#others">Other services</a>). On Android the loaded map images are kept in a cache until you sign out.</li>
+      <li><b>Camera, microphone and location</b> are used when you take a picture, record a voice message or send a location. On the web, Chat can't record, take pictures or send locations.</li>
+      <li><b>Other services:</b> OpenStreetMap as described, a push app for notifications on Android (see <a href="#push">Notifications</a>), and in the web app possibly a fallback font from Google (see <a href="#others">Other services</a>).</li>
+    </ul>
+
+    <h2 id="push">Notifications in Klyra Chat and Klyra Orbit</h2>
+    <p>The Android apps don't use Google's push service. To notice a new message or share while the app is closed, they use UnifiedPush: a push app you install on your phone (we suggest ntfy) keeps a connection to its own server and wakes the Klyra app.</p>
+    <ul>
+      <li><b>What is sent:</b> an empty, encrypted wake-up. It has no message text, no sender and no conversation in it. After the wake-up the app fetches the news itself over the encrypted connection to our server.</li>
+      <li><b>What the push server can see</b> (ntfy.sh, or the server of the push app you chose): that something woke your phone, and when; and your phone's IP address, because the push app stays connected to it. Never the content, and not who wrote to you.</li>
+      <li><b>What our server stores:</b> the address at the push server that reaches your phone, with random ids and hashes, and no account id. It also counts how many wake-ups your account asked for in the current hour. A push address that is not renewed is deleted after 180 days.</li>
+      <li><b>Who can wake you:</b> your app gives the people you chat or share with a token for that, inside the encrypted conversation.</li>
+      <li><b>Without a push app:</b> you can let the app keep its own background connection to our server, or switch notifications off. The app also checks for news about every 15 minutes.</li>
+    </ul>
+
+    <h2 id="on-device">What stays on your device</h2>
+    <ul>
+      <li><b>Your unlocked key.</b> On Android it is kept in the system's secure storage so the app opens without your password, and the sign-in session is kept in the app's private storage.</li>
+      <li><b>On the web</b> (the account page and the Kinn, Klyra Fast and Klyra Chat web apps), your keys and your sign-in session are kept in the page's memory only. Nothing that signs you in is left in the browser, so you sign in again after closing or reloading the tab.</li>
+      <li><b>A copy of your records, encrypted,</b> so the apps work offline. The few things that are readable on the device are named under each app above.</li>
+      <li><b>Guest data.</b> It is encrypted with a key made on the device. On Android that key is in the system's secure storage. In a web app it is kept in the browser's storage, where anyone who can use that browser profile can reach it; the app says so.</li>
+      <li>Android backups and device transfer are switched off for the apps, so their data is not copied to a cloud backup.</li>
+    </ul>
+
+    <h2 id="others">Other services involved</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">What it can see</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Supabase</th><td>Hosts accounts, the encrypted data and the server functions of Klyra Fast and of notifications.</td><td>Everything under <a href="#stores">What our server stores</a>, and your IP address when your device connects.</td></tr>
+          <tr><th scope="row">GitHub Pages</th><td>Serves klyra.cc and the app sites, web apps and Android downloads. Android apps also fetch a small version file from their site to check for updates.</td><td>Normal web request details such as your IP address and browser.</td></tr>
+          <tr><th scope="row">Resend</th><td>Sends account emails, such as the confirmation and password reset links.</td><td>Your email address and the email it sends.</td></tr>
+          <tr><th scope="row">OpenStreetMap</th><td>Map images in Klyra Orbit (whenever the map is shown) and in Klyra Chat (after you tap "Show map", and when you send a location).</td><td>Which map images your device requests, so roughly the area shown, your IP address and the app's name. Not your account, not the exact position, not who you share with.</td></tr>
+          <tr><th scope="row">A UnifiedPush server, for example ntfy.sh</th><td>Wakes Klyra Chat and Klyra Orbit on Android when there is news. You choose the push app.</td><td>That your phone was woken, and when, and your phone's IP address. The wake-up is empty and encrypted. See <a href="#push">Notifications</a>.</td></tr>
+          <tr><th scope="row">OpenRouter and the AI model provider it picks</th><td>Writes the answers of the AI coach in Klyra Fast, with free AI models from providers that don't train on the questions.</td><td>What our server sends for each question (see <a href="#fast">Klyra Fast</a>), and our server's address, not yours. Never your name, email or account id.</td></tr>
+          <tr><th scope="row">MedlinePlus and MyHealthfinder</th><td>Public health articles for Klyra Fast's Learn tab and the coach's sources.</td><td>The topic or search words, from our server, not from your device.</td></tr>
+          <tr><th scope="row">Google Fonts</th><td>The Kinn, Klyra Fast and Klyra Chat web apps carry their own font. For a character it doesn't have (for example an emoji or some non-Latin scripts), the browser loads a fallback font from fonts.gstatic.com.</td><td>Only if that happens: which font file is requested, and your IP address. The Android apps, the account page at klyra.cc/account and this site don't do this.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="site">This website</h2>
+    <p>This site is plain pages with no scripts, no cookies, no analytics and no requests to other sites. Its font is served from the site itself. If you open a link to another site or to an app, that site's own rules apply.</p>
+    <p>The account page at <a href="/account/">klyra.cc/account</a> is a web app. It talks only to our server at Supabase, keeps your keys and sign-in session in memory only, and stores one thing in the browser: a short fingerprint of your key next to your account's random id, used to notice if the server ever hands out a different key. While you wait for a confirmation or reset email it also keeps a one-time code so that the link in the email works in that browser.</p>
+
+    <h2 id="delete">Deleting your account</h2>
+    <p>You can delete your account in any app under Me, Account and privacy, or on <a href="/account/#/sign-in">the account page</a>. You type a phrase and enter your password; the app then signs in again with that password, so that only someone who knows it can delete the account. The steps are on the <a href="/support/#delete">Support</a> page.</p>
+    <p>Deleting removes from our server, at once and for all Klyra apps:</p>
+    <ul>
+      <li>your account: your email address and the login secret;</li>
+      <li>your keys: the locked master key and the locked sharing keys;</li>
+      <li>all your encrypted records in every app;</li>
+      <li>the coach question counters of Klyra Fast.</li>
+    </ul>
+    <p>Not removed with the account:</p>
+    <ul>
+      <li>Encrypted messages, files and locations you already shared with other people in Klyra Chat or Klyra Orbit. They stay on those people's devices. On our server they are removed when they expire: messages waiting for delivery after 30 days, shared messages and locations after their set lifetime (365 days at the latest), and conversations nobody uses any more after 400 days.</li>
+      <li>The push address of your phone, which isn't linked to your account. It is deleted after 180 days without renewal.</li>
+      <li>Emails already sent to you.</li>
+      <li>Data on a device where you don't delete or sign out: remove the app or sign out there.</li>
+    </ul>
+    <p>Deleting can't be undone, and your recovery key won't bring the data back.</p>
+
+    <h2 id="control">Your control</h2>
+    <ul>
+      <li><b>Use a guest</b> where the app offers it. What you save then stays on your device. Features that fetch something still do: the map in Klyra Orbit and the Learn articles in Klyra Fast.</li>
+      <li><b>Switch things off.</b> In Klyra Fast you choose what the coach gets, or don't use it. In Klyra Chat a received location loads no map until you ask. In Chat and Orbit you choose the push app, or none.</li>
+      <li><b>Delete your account.</b> See <a href="#delete">above</a>.</li>
+      <li><b>Ask us.</b> Write to <a href="mailto:support@klyra.cc">support@klyra.cc</a> or <a href="mailto:contact@klyra.cc">contact@klyra.cc</a>. To report a security problem, see <a href="/support/#security">Support</a>.</li>
+    </ul>
+  </article>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <a href="/#apps">Apps</a>
+    <a href="/account/">Account</a>
+    <a href="/support/">Support</a>
+    <a href="/privacy/">Privacy</a>
+  </nav>
+  <p>Klyra makes private apps. Help: <a href="mailto:support@klyra.cc">support@klyra.cc</a> · Everything else: <a href="mailto:contact@klyra.cc">contact@klyra.cc</a></p>
+  <p class="small">Font: Nunito, SIL Open Font License.</p>
+</footer>
+</body>
+</html>
